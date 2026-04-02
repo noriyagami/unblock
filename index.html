@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unblock Me?</title>
+<style>
+  /* Define our color variables for Light and Dark mode */
+  :root {
+    --bg-color: #f8f9fa;
+    --text-color: #333;
+  }
+
+  body.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #f8f9fa;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    text-align: center;
+    overflow: hidden; /* Prevents scrollbars */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth fade between modes */
+  }
+
+  /* Theme Toggle Button Style */
+  .theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    transition: all 0.3s ease;
+    z-index: 20;
+  }
+
+  h1 { 
+    margin-bottom: 30px;
+  }
+
+  img {
+    max-width: 300px;
+    height: 300px;
+    object-fit: contain;
+    border-radius: 15px;
+    margin-bottom: 20px;
+  }
+
+  .buttons {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+
+  button {
+    padding: 12px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s ease; 
+  }
+
+  #yesBtn {
+    background-color: #4caf50;
+    color: white;
+  }
+
+  #noBtn {
+    background-color: #f44336;
+    color: white;
+    z-index: 10; 
+  }
+</style>
+</head>
+<body>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+
+  <img id="mainImage" src="1000008348.jpg" alt="Pleading Animal">
+  <h1 id="question">Will you unblock me please? 🥺</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const mainImage = document.getElementById('mainImage');
+    const question = document.getElementById('question');
+    const themeToggle = document.getElementById('themeToggle');
+
+    // Theme Toggle Logic
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      
+      // Update the button text based on the current mode
+      if (document.body.classList.contains('dark-mode')) {
+        themeToggle.innerText = '☀️ Light Mode';
+      } else {
+        themeToggle.innerText = '🌙 Dark Mode';
+      }
+    });
+
+    // Image Array
+    const images = [
+      "1000008348.jpg", 
+      "1000008347.jpg", 
+      "1000008346.jpg", 
+      "1000008345.jpg", 
+      "1000008344.jpg"  
+    ];
+
+    let clickCount = 0;
+    let noBtnScale = 1;
+
+    // Jumping "No" Button Logic
+    noBtn.addEventListener('click', () => {
+      clickCount++;
+
+      // Cycle images
+      if (clickCount < images.length) {
+        mainImage.src = images[clickCount];
+      } else {
+        mainImage.src = images[images.length - 1]; 
+      }
+
+      // Shrink the button slightly, but don't let it disappear
+      noBtnScale -= 0.15;
+      if (noBtnScale < 0.3) noBtnScale = 0.3; 
+      noBtn.style.transform = `scale(${noBtnScale})`;
+
+      // Fix position to the viewport so it doesn't fly off-screen
+      noBtn.style.position = 'fixed';
+      
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const randomX = Math.max(10, Math.floor(Math.random() * (maxX - 10)));
+      const randomY = Math.max(10, Math.floor(Math.random() * (maxY - 10)));
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    });
+
+    // "Yes" Button Logic
+    yesBtn.addEventListener('click', () => {
+      mainImage.src = "1000008344.jpg"; 
+      question.innerHTML = "YAY! Thank you! Redirecting... 🎉";
+      noBtn.style.display = 'none';
+      yesBtn.style.display = 'none';
+
+      // Redirect to your Facebook profile after a 1.5-second delay
+      setTimeout(() => {
+        window.location.href = "https://www.facebook.com/christian.abrantes.566/"; 
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
